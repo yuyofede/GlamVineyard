@@ -85,7 +85,7 @@ filtro antispam básico.
 
 | Archivo | Origen | Nota |
 | --- | --- | --- |
-| `logo.png`, `logo-mark.png`, `icon-*.png` | Glam Vineyard (Instagram) | Logotipo oficial «GLAM / Glamsland Vingård», recortado y convertido a fondo transparente. `logo-mark.png` es el emblema para la cabecera y los favicons. |
+| `logo.png`, `logo-mark.png`, `logo-word.png`, `icon-*.png` | Glam Vineyard (Instagram) | Logotipo oficial «GLAM / Glamsland Vingård», recortado y convertido a fondo transparente. En la cabecera se usa el emblema (`logo-mark.png`) junto al lettering real (`logo-word.png`); en el pie, el logotipo completo. |
 | `beskjaering.webp` | Glam Vineyard (Facebook) | Foto real, recortada bajo un rótulo de texto. |
 | `vinter.webp` | Glam Vineyard (Facebook) | Foto real; recortada para quitar una botella de otra marca. |
 | `hero.webp` | Winniepix, Wikimedia Commons | **Sustituta temporal.** CC BY 2.0. |
