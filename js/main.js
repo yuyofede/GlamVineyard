@@ -114,6 +114,7 @@
       hidden: false,
       visible: true,
       booted: false,
+      dismissed: false,
     };
 
     function renderLogo() {
@@ -153,7 +154,20 @@
       if (state.clock >= LOGO_CYCLE) state.clock = 0;
       renderLogo();
       state.raf = null;
-      if (state.playing && state.visible && !state.hidden && !state.reduced) {
+      if (!state.dismissed && !state.fallback && state.clock >= LOGO_FADE_START) {
+        var fadeNow = 1 - ease(clamp01((state.clock - LOGO_FADE_START) / LOGO_FADEOUT));
+        if (fadeNow <= 0.005) {
+          state.dismissed = true;
+          state.playing = false;
+          if (state.raf) { cancelAnimationFrame(state.raf); state.raf = null; }
+          if (stageEl) stageEl.style.opacity = 0;
+          if (document.body) document.body.style.overflow = "";
+          window.setTimeout(function () {
+            if (stageEl && stageEl.parentNode) stageEl.parentNode.removeChild(stageEl);
+          }, 650);
+        }
+      }
+      if (state.playing && state.visible && !state.hidden && !state.reduced && !state.dismissed) {
         state.raf = requestAnimationFrame(logoTick);
       }
     }
@@ -181,6 +195,7 @@
       if (outlineG) outlineG.style.opacity = 1;
       if (stageEl) stageEl.style.opacity = 1;
       logoUpdateControls();
+      if (document.body) document.body.style.overflow = "hidden";
       logoPlay();
     }
 
@@ -193,6 +208,7 @@
       if (fillG) fillG.style.opacity = 0;
       if (outlineG) outlineG.style.opacity = 1;
       if (stageEl) stageEl.style.opacity = 1;
+      if (document.body) document.body.style.overflow = "hidden";
       logoPlay();
     }
 

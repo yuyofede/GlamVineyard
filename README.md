@@ -98,7 +98,8 @@ de trabajo y no deben subirse al despliegue.
 
 ## Animación: loader del logotipo
 
-Sección `logo-stage` en la home (NO y EN), entre el ticker y la introducción.
+Pantalla de carga (`logo-stage logo-stage--boot`) reproducida al cargar la home (NO y EN), antes de
+la introducción. Al final del fade se retira del DOM y se libera el scroll.
 
 - Contornos dibujados con `stroke-dashoffset` (trazo → relleno → pausa → reinicio), ciclo
   5600 ms: trazo 2650 ms con easing `0.5 − 0.5·cos(π·v)`, crossfade 3100→3800 ms, hold 3800→5000 ms,
@@ -107,7 +108,7 @@ Sección `logo-stage` en la home (NO y EN), entre el ticker y la introducción.
 - Fallback: si falla la carga del raster (`assets/img/logo.png`), se muestra el outline completo.
 - Controles: Pause/Play (`data-ll-toggle`) y Replay (`data-ll-replay`) con foco visible; el estado
   se pausa con `IntersectionObserver` y `visibilitychange`, y responde a `prefers-reduced-motion`.
-- Sin marcas de agua, captions ni UI demo ajenas al efecto.
+- Al finalizar, la pantalla se desvanece y se retira del DOM (`document.body` libera el scroll).
 
 ## SEO técnico
 

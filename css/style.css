@@ -1700,6 +1700,29 @@ em {
   margin-top: clamp(2rem, 5vw, 3.5rem);
 }
 
+.logo-stage--boot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  place-items: center;
+  background: var(--forest-deep);
+  padding: clamp(1.5rem, 5vw, 4rem) 0;
+}
+
+.logo-stage--boot .logo-stage-inner {
+  display: grid;
+  place-items: center;
+}
+
+.logo-stage--boot .logo-stage-controls {
+  position: absolute;
+  right: clamp(1rem, 4vw, 3rem);
+  bottom: clamp(1.5rem, 5vh, 3rem);
+  margin-top: 0;
+  justify-self: end;
+}
+
 .logo-stage-controls[hidden] {
   display: none !important;
 }
