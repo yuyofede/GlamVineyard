@@ -103,7 +103,7 @@ la introducción. Al final del fade se retira del DOM y se libera el scroll.
 
 - Contornos dibujados con `stroke-dashoffset` (trazo → relleno → pausa → reinicio), ciclo
   5600 ms: trazo 2650 ms con easing `0.5 − 0.5·cos(π·v)`, crossfade 3100→3800 ms, hold 3800→5000 ms,
-  fundido final 5000→5600 ms.
+  fundido final 5000→5600 ms. El trazo usa el oro del logo (`--gold`).
 - Los 72 contornos se ordenan por bloque (emblema, lettering, texto) con delays escalonados.
 - Fallback: si falla la carga del raster (`assets/img/logo.png`), se muestra el outline completo.
 - Controles: Pause/Play (`data-ll-toggle`) y Replay (`data-ll-replay`) con foco visible; el estado
