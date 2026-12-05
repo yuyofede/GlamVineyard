@@ -1478,8 +1478,9 @@ em {
 }
 
 .footer .brand img {
-  width: 52px;
-  height: 52px;
+  width: 240px;
+  height: auto;
+  max-width: 100%;
 }
 
 .footer-tagline {

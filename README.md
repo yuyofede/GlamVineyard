@@ -57,6 +57,8 @@ Verificado en los canales oficiales de Glam Vineyard (Facebook/Instagram):
 - Vino a **150 kr por botella**, solo por contacto directo
 - Instagram `@glam_vineyard` y página de Facebook
 - 20 manzanos, viaje de estudios a Alemania y asesoramiento de enólogos experimentados
+- Fundación en **2023** («ETAB. 2023» en el logotipo oficial y «Startup: 2023» en Instagram)
+- Nombre completo de la finca: **Glamsland Vingård**
 
 **Placeholders — confirmar antes de publicar:**
 
@@ -67,7 +69,6 @@ Verificado en los canales oficiales de Glam Vineyard (Facebook/Instagram):
 | Coordenadas `58.2494, 8.3773` | Centro de Lillesand, no la finca real. |
 | Precios/duración de visitas | No publicados; el texto dice «etter avtale» (con cita previa). |
 | Horario | Sin horario fijo; solo con cita previa. |
-| Año de fundación | Omitido por no estar verificado. |
 
 ## Formulario
 
@@ -84,7 +85,7 @@ filtro antispam básico.
 
 | Archivo | Origen | Nota |
 | --- | --- | --- |
-| `logo.png`, `icon-*.png` | Glam Vineyard (Facebook) | Logo real, convertido a fondo transparente. |
+| `logo.png`, `logo-mark.png`, `icon-*.png` | Glam Vineyard (Instagram) | Logotipo oficial «GLAM / Glamsland Vingård», recortado y convertido a fondo transparente. `logo-mark.png` es el emblema para la cabecera y los favicons. |
 | `beskjaering.webp` | Glam Vineyard (Facebook) | Foto real, recortada bajo un rótulo de texto. |
 | `vinter.webp` | Glam Vineyard (Facebook) | Foto real; recortada para quitar una botella de otra marca. |
 | `hero.webp` | Winniepix, Wikimedia Commons | **Sustituta temporal.** CC BY 2.0. |
