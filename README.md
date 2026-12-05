@@ -26,10 +26,10 @@ glam-vineyard/
 ├── index.html          # portada en noruego
 ├── en/index.html       # portada en inglés
 ├── css/style.css       # todo el estilo; tokens de diseño al principio
-├── js/main.js          # menú, animaciones de scroll y formulario
+├── js/main.js          # menú, loader de logotipo, animaciones de scroll y formulario
 ├── assets/
 │   ├── fonts/          # Cormorant Garamond + Inter (WOFF2, subset latin)
-│   ├── img/            # WebP/PNG optimizados que usa la página
+│   ├── img/            # WebP/PNG optimizados que usa la página + `logo-draw.svg`
 │   └── src/            # originales de trabajo (no desplegar)
 ├── robots.txt
 └── sitemap.xml
@@ -86,6 +86,7 @@ filtro antispam básico.
 | Archivo | Origen | Nota |
 | --- | --- | --- |
 | `logo.png`, `logo-mark.png`, `logo-word.png`, `icon-*.png` | Glam Vineyard (Instagram) | Logotipo oficial «GLAM / Glamsland Vingård», recortado y convertido a fondo transparente. En la cabecera se usa el emblema (`logo-mark.png`) junto al lettering real (`logo-word.png`); en el pie, el logotipo completo. |
+| `logo-draw.svg` | Glam Vineyard (trazado a partir del logotipo oficial) | Contornos para la animación del loader (`data-ll-delay` por contorno). |
 | `beskjaering.webp` | Glam Vineyard (Facebook) | Foto real, recortada bajo un rótulo de texto. |
 | `vinter.webp` | Glam Vineyard (Facebook) | Foto real; recortada para quitar una botella de otra marca. |
 | `hero.webp` | Winniepix, Wikimedia Commons | **Sustituta temporal.** CC BY 2.0. |
@@ -94,6 +95,19 @@ filtro antispam básico.
 Los créditos están en el pie de ambas páginas. Al cambiar a fotos propias, actualiza los
 `<figcaption>`/pie, `og:image` y los atributos `width`/`height`. `assets/src/` son archivos
 de trabajo y no deben subirse al despliegue.
+
+## Animación: loader del logotipo
+
+Sección `logo-stage` en la home (NO y EN), entre el ticker y la introducción.
+
+- Contornos dibujados con `stroke-dashoffset` (trazo → relleno → pausa → reinicio), ciclo
+  5600 ms: trazo 2650 ms con easing `0.5 − 0.5·cos(π·v)`, crossfade 3100→3800 ms, hold 3800→5000 ms,
+  fundido final 5000→5600 ms.
+- Los 72 contornos se ordenan por bloque (emblema, lettering, texto) con delays escalonados.
+- Fallback: si falla la carga del raster (`assets/img/logo.png`), se muestra el outline completo.
+- Controles: Pause/Play (`data-ll-toggle`) y Replay (`data-ll-replay`) con foco visible; el estado
+  se pausa con `IntersectionObserver` y `visibilitychange`, y responde a `prefers-reduced-motion`.
+- Sin marcas de agua, captions ni UI demo ajenas al efecto.
 
 ## SEO técnico
 
