@@ -1721,6 +1721,7 @@ em {
   bottom: clamp(1.5rem, 5vh, 3rem);
   margin-top: 0;
   justify-self: end;
+  display: none;
 }
 
 .logo-stage-controls[hidden] {
